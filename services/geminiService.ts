@@ -1,7 +1,8 @@
 import { GoogleGenAI } from "@google/genai";
 import { Tone } from "../types";
 
-const API_KEY = process.env.API_KEY || '';
+// Access process.env safely to prevent crashes if polyfill is missing
+const API_KEY = (typeof process !== 'undefined' && process.env && process.env.API_KEY) || '';
 
 const ai = new GoogleGenAI({ apiKey: API_KEY });
 
@@ -15,7 +16,7 @@ Do not add conversational filler before or after the rewrite (e.g., "Here is the
 
 export const humanizeText = async (text: string, tone: Tone): Promise<string> => {
   if (!API_KEY) {
-    throw new Error("API Key is missing. Please set process.env.API_KEY.");
+    throw new Error("API Key is missing. Please ensure process.env.API_KEY is configured in your deployment.");
   }
 
   try {

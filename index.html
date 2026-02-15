@@ -4,8 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TextFlow - AI Humanizer</title>
+    <!-- Base tag allows assets to load correctly when deployed to a subdirectory (e.g. GitHub Pages) -->
+    <base href="./" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
+      // Polyfill process.env to prevent "process is not defined" crashes in browser
+      window.process = {
+        env: {
+          NODE_ENV: 'production',
+          API_KEY: '', // API Key should be injected during build or set here for testing
+        }
+      };
+
       tailwind.config = {
         theme: {
           extend: {
@@ -60,5 +70,6 @@
 </head>
   <body>
     <div id="root"></div>
+    <script type="module" src="./index.tsx"></script>
   </body>
 </html>
