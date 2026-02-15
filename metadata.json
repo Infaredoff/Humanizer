@@ -1,0 +1,5 @@
+{
+  "name": "TextFlow - AI Humanizer",
+  "description": "A sophisticated tool to rewrite AI-generated content into natural, human-like text using the Gemini API.",
+  "requestFramePermissions": []
+}
